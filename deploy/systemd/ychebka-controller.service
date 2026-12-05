@@ -1,0 +1,25 @@
+[Unit]
+Description=Ychebkapr cluster controller
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=ychebka
+Group=ychebka
+EnvironmentFile=/etc/ychebka/controller.env
+ExecStart=/usr/local/bin/ychebka-controller --listen ${CONTROLLER_BIND} --poll ${POLL_INTERVAL} --sample ${SAMPLE_WINDOW} --tls-cert /etc/ychebka/controller.crt --tls-key /etc/ychebka/controller.key
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=20s
+StateDirectory=ychebka
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

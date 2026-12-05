@@ -1,0 +1,24 @@
+[Unit]
+Description=Ychebkapr workload agent
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=ychebka
+Group=ychebka
+EnvironmentFile=/etc/ychebka/agent.env
+ExecStart=/usr/local/bin/ychebka-agent --id ${AGENT_ID} --listen ${AGENT_BIND} --controller-ip ${CONTROLLER_IP} --capacity ${AGENT_CAPACITY} --tls-cert /etc/ychebka/agent.crt --tls-key /etc/ychebka/agent.key
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=20s
+KillMode=control-group
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
